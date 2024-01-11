@@ -30,7 +30,8 @@ Rspec-Openapi https://github.com/exoego/rspec-openapi came up with this approach
 
 Although this approach seems simple and straight forward it leaves open a few questions:
 
-How do we want to handle the annotation part like descriptions, examples etc. in this flat structure?
+**How do we want to handle the annotation part like descriptions, examples etc. in this flat structure?**
+
 Following this example the GET /tables request will need tags and an overall description. How do we want to define this once and not repeat ourselves again and again for slight variations of the test with a different response code. 
 Probably some nesting is needed which would lead us to the territory of Spec Style.
 Are there other ways? This is something that is not solved in the respec-openapi gem.
