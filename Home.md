@@ -151,6 +151,7 @@ Our gem should blend in as invisible as possible into standard rails integration
 ## DSL Ideas
 
 ### Blocks
+One approach could be to create a document_api method that receives a block. In this block we could offer methods to define properties of the specific endpoint. This could look like this:
 
 	class UsersControllerTest < ActionController::TestCase
 	  test "should get user" do
@@ -163,5 +164,36 @@ Our gem should blend in as invisible as possible into standard rails integration
 	    get user_url(users(:one))
 	    assert_response :success
 	    # ... rest of the test
+	  end
+	end
+	
+Another question would be how we would group blocks now.
+One approach could be to nest blocks?
+
+	class UsersControllerTest < ActionController::TestCase
+	  document_api do
+	    summary "Get a user"
+	    description "Fetches a user by ID."
+	    # ... other OpenAPI specific fields
+	
+	    test "should get user" do
+	      document_api do
+	        # specialized Open API fields
+	      end
+	
+	      get user_url(users(:one))
+	      assert_response :success
+	      # ... rest of the test
+	    end
+	
+	    test "should return 404 when not finding user" do
+	      document_api do
+	        # specialized Open API fields
+	      end
+	
+	      get user_url(99999)
+	      assert_response :not_found
+	      # ... rest of the test
+	    end
 	  end
 	end
